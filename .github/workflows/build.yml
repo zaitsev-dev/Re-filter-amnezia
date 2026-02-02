@@ -131,6 +131,10 @@ jobs:
         # Run the generate-geoip-geosite script
         ./generate-geoip-geosite -i ./refilter -o ./refilter
 
+    - name: Prepare Amnezia JSON
+      run: |
+        python $GITHUB_WORKSPACE/src/amnezia/convert.py $GITHUB_WORKSPACE/sum/output/ipsum.lst $GITHUB_WORKSPACE/src/amnezia/ipsum-amnezia.json
+
     - name: Stage root outputs for PR
       run: |
         CURRENT_DATE=$(date +%d-%m-%Y)
@@ -181,6 +185,7 @@ jobs:
           src/sing-box-files/refilter/ruleset-domain-refilter_domains.json
           src/sing-box-files/refilter/ruleset-ip-refilter_ipsum.srs
           src/sing-box-files/refilter/ruleset-ip-refilter_ipsum.json
+          src/amnezia/ipsum-amnezia.json
           
     - name: Set Release Name and Tag
       run: |
